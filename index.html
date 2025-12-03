@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Web 3 | Kevin Hernández</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="inicio" class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Examen Parcial</h1>
+                <p>HS221100336</p>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#gamificacion">Gamificación</a></li>
+                    <li><a href="#bases-datos">Bases de Datos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <article class="card-style">
+                    <h2>El Universo de los Datos</h2>
+                    <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem auto; color: var(--text-light);">
+                        Bienvenido a esta plataforma interactiva donde exploramos la gestión de información, 
+                        motores de bases de datos y estructuras lógicas modernas.
+                    </p>
+                    
+                    <div class="video-gallery">
+                        <figure class="video-card">
+                            <video controls poster="assets/infografia1.jpg">
+                                <source src="assets/video1.mp4" type="video/mp4">
+                                Tu navegador no soporta video HTML5.
+                            </video>
+                            <figcaption>Video 1: ¿Qué es una Base de Datos?</figcaption>
+                        </figure>
+
+                        <figure class="video-card">
+                            <video controls>
+                                <source src="assets/video1.1.mp4" type="video/mp4">
+                                Tu navegador no soporta video HTML5.
+                            </video>
+                            <figcaption>Video 2: El Cerebro Digital</figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="gamificacion">
+            <div class="container">
+                <div class="card-style game-area">
+                    <h2>🎮 Zona de Reto</h2>
+                    <p>Elige tu desafío y demuestra tus conocimientos.</p>
+                    
+                    <div class="game-selector">
+                        <button id="btn-mode-hangman" class="game-tab active">Ahorcado</button>
+                        <button id="btn-mode-puzzle" class="game-tab">Rompecabezas</button>
+                    </div>
+                    
+                    <div id="game-ahorcado" class="game-wrapper">
+                        <div class="hangman-visual">
+                            <canvas id="hangman-canvas" width="200" height="250"></canvas>
+                        </div>
+                        
+                        <div id="lives-container">❤️❤️❤️❤️❤️❤️</div>
+                        <p id="game-hint" class="hint-text">Cargando pista...</p>
+                        <h3 id="word-display">_ _ _ _ _</h3>
+                        <div id="keyboard"></div>
+                        <button id="reset-hangman" class="btn-primary">Nueva Partida</button>
+                    </div>
+
+                    <div id="game-rompecabezas" class="game-wrapper" style="display: none;">
+                        <p class="hint-text">Ordena las piezas para revelar la imagen.</p>
+                        <div id="puzzle-board"></div>
+                        <p id="puzzle-msg" style="margin-top: 1rem; font-weight: bold; color: var(--primary);"></p>
+                        <button id="reset-puzzle" class="btn-primary">Barajar Piezas</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="bases-datos">
+            <div class="container">
+                <article class="card-style">
+                    <h2>📊 Arquitectura de Datos</h2>
+                    <p style="text-align: center; margin-bottom: 2rem;">
+                        Recorrido visual por el ciclo de vida, tipos y motores SQL vs NoSQL.
+                    </p>
+                    <div class="infographic-wrapper">
+                        <figure>
+                            <img src="assets/infografia1.jpg" alt="Infografía Bases de Datos" class="responsive-img">
+                            <figcaption style="margin-top: 1rem; color: var(--text-light); text-align: center;">
+                                Autor: Kevin Humberto Hernández Sánchez
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="container">
+                <article class="card-style" style="text-align: center; border: 1px solid var(--accent);">
+                    <h2>Ficha Técnica</h2>
+                    <div style="max-width: 600px; margin: 0 auto; opacity: 0.9;">
+                        <p><strong>Universidad Modular Abierta</strong></p>
+                        <p>Facultad de Ciencias Económicas</p>
+                        <br>
+                        <p style="font-size: 1.2rem; font-weight: 600;">Estudiante: Kevin Humberto Hernández Sánchez</p>
+                        <p style="color: var(--accent);">Carnet: HS221100336</p>
+                    </div>
+                    <audio controls style="display:none;"><source src="#" type="audio/mpeg"></audio>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Examen Web 3 - Todos los derechos reservados.</p>
+            <div class="social-links" style="margin-top: 1rem;">
+                <span>Facebook</span> • <span>GitHub</span> • <span>LinkedIn</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/game.js"></script>
+</body>
+</html>

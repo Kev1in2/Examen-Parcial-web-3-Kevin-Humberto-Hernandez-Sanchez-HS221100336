@@ -1,0 +1,450 @@
+/* --- 1. Variables y Sistema de Diseño Moderno --- */
+:root {
+    /* Paleta de Colores Tech Académico */
+    --primary: #0f172a;       /* Azul noche profundo */
+    --accent: #3b82f6;        /* Azul eléctrico vibrante */
+    --accent-hover: #2563eb;
+    --gamification: #f59e0b;  /* Ámbar para juegos */
+    --text-main: #1e293b;     /* Gris oscuro para lectura */
+    --text-light: #64748b;    /* Gris suave */
+    --bg-body: #f8fafc;       /* Fondo limpio y brillante */
+    --white: #ffffff;
+    
+    /* TIPOGRAFÍAS */
+    --font-heading: 'Outfit', sans-serif; 
+    --font-body: 'Inter', sans-serif;     
+
+    /* Efectos Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.85); 
+    --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --radius: 20px; 
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 2. Configuración Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-body);
+    /* Fondo abstracto sutil */
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, hsla(253,16%,7%,0) 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,0.1) 0, hsla(225,39%,30%,0) 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, hsla(339,49%,30%,0) 50%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- 3. Tipografía --- */
+h1, h2, h3 {
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    margin: 1rem auto 0;
+    border-radius: 50%;
+    box-shadow: 12px 0 0 var(--accent), -12px 0 0 var(--accent);
+    opacity: 0.6;
+}
+
+/* --- 4. Header & Navegación --- */
+.main-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.logo p {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.03);
+    padding: 5px;
+    border-radius: 100px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 100px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.main-nav a:hover {
+    color: var(--accent);
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* --- 5. Cards & Secciones --- */
+section {
+    padding: 5rem 0;
+}
+
+.card-style {
+    background: var(--glass-bg);
+    border-radius: var(--radius);
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+    border: var(--glass-border);
+    transition: var(--transition);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-style::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.5;
+}
+
+/* --- 6. Galería de Videos --- */
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.video-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+}
+
+figcaption {
+    padding: 1.2rem;
+    background: var(--white);
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* --- 7. GAMIFICACIÓN (Multi-Juego) --- */
+.game-area {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Selector de Juegos */
+.game-selector {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+    padding-bottom: 1rem;
+}
+
+.game-tab {
+    background: transparent;
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.game-tab.active {
+    background-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Canvas Ahorcado */
+.hangman-visual {
+    margin: 0 auto 1rem auto;
+    width: 200px;
+    height: 250px;
+}
+
+#hangman-canvas {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 2px dashed #cbd5e1;
+}
+
+/* Estilos Comunes Juegos */
+.hint-text {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+#lives-container {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    letter-spacing: 5px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+#word-display {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 0.5rem;
+    color: var(--primary);
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+}
+
+#keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+}
+
+#keyboard button {
+    background: var(--white);
+    border: 1px solid #cbd5e1;
+    color: var(--text-main);
+    padding: 0;
+    width: 45px;
+    height: 50px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 0 #cbd5e1;
+    font-size: 1.1rem;
+}
+
+#keyboard button:active { transform: translateY(4px); box-shadow: none; }
+#keyboard button:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
+#keyboard button:disabled { cursor: not-allowed; transform: translateY(4px); box-shadow: none; border: none; }
+
+/* Tablero Rompecabezas */
+#puzzle-board {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    background-color: var(--primary);
+    border: 4px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+}
+
+.puzzle-piece {
+    background-image: url('assets/infografia1.jpg'); /* Tu imagen */
+    background-size: 300px 300px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.puzzle-piece:hover { filter: brightness(1.1); }
+.empty-piece { background: #e2e8f0 !important; cursor: default; }
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 3rem;
+    transition: var(--transition);
+    box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.5);
+}
+
+/* --- 8. Infografía Animada (Cyber-Scan + Levitación) --- */
+.infographic-wrapper {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.05);
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+    overflow: hidden; 
+}
+
+.infographic-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-25deg);
+    animation: shine 4s infinite;
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    transition: filter 0.3s;
+}
+
+.infographic-wrapper:hover .responsive-img { filter: brightness(1.05) contrast(1.05); }
+
+/* Keyframes */
+@keyframes float {
+    0% { transform: translateY(0px); box-shadow: 0 5px 15px 0px rgba(0,0,0,0.1); }
+    50% { transform: translateY(-15px); box-shadow: 0 25px 15px 0px rgba(0,0,0,0.05); }
+    100% { transform: translateY(0px); box-shadow: 0 5px 15px 0px rgba(0,0,0,0.1); }
+}
+
+@keyframes shine {
+    0% { left: -150%; }
+    20% { left: 150%; }
+    100% { left: 150%; }
+}
+
+/* --- 9. Footer --- */
+.main-footer {
+    background: var(--white);
+    color: var(--text-light);
+    text-align: center;
+    padding: 4rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.social-links span {
+    display: inline-block;
+    margin: 0 15px;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.social-links span:hover { color: var(--accent); }
+
+/* --- 10. Adaptación Móvil --- */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 1rem; }
+    .main-nav ul { width: 100%; justify-content: center; flex-wrap: wrap; background: transparent; padding: 0; }
+    .main-nav a { background: var(--white); padding: 0.6rem 1rem; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.05); }
+    .card-style { padding: 1.5rem; border-radius: 16px; }
+    h2 { font-size: 1.8rem; }
+    #keyboard button { width: 38px; height: 45px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    #puzzle-board { width: 250px; height: 250px; }
+    .puzzle-piece { background-size: 250px 250px; }
+}
