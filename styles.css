@@ -236,13 +236,14 @@ figcaption {
     cursor: pointer;
     padding: 0.5rem 1rem;
     border-radius: 8px;
-    transition: var(--transition);
+    transition: all 0.3s ease;
 }
 
 .game-tab.active {
     background-color: var(--primary);
     color: var(--white);
     box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
 }
 
 /* Canvas Ahorcado */
@@ -331,7 +332,7 @@ figcaption {
 }
 
 .puzzle-piece {
-    background-image: url('assets/infografia1.jpg'); /* Tu imagen */
+    background-image: url('assets/basedatos.jpe'); /* Tu imagen */
     background-size: 300px 300px;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -342,6 +343,10 @@ figcaption {
 
 .puzzle-piece:hover { filter: brightness(1.1); }
 .empty-piece { background: #e2e8f0 !important; cursor: default; }
+
+.puzzle-piece-move {
+    animation: piece-move 0.3s ease-in-out;
+}
 
 .btn-primary {
     background: var(--accent);
@@ -411,6 +416,12 @@ figcaption {
     100% { left: 150%; }
 }
 
+@keyframes piece-move {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
 /* --- 9. Footer --- */
 .main-footer {
     background: var(--white);
@@ -420,6 +431,7 @@ figcaption {
     margin-top: 4rem;
     border-top: 1px solid rgba(0,0,0,0.05);
 }
+
 
 .social-links span {
     display: inline-block;
